@@ -16,6 +16,6 @@ public class CropType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "type_id", nullable = false)
     private Integer typeId;
-    @Column(name = "type_name", columnDefinition = "nvarchar(100)")
+    @Column(name = "type_name", length = 100)
     private String typeName;
 }

@@ -18,9 +18,9 @@ public class Harvest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "batch_id", nullable = false)
     private Integer id;
-    @Column(name = "batch_code", columnDefinition = "varchar(6)", unique = true)
+    @Column(name = "batch_code", length = 6, unique = true)
     private String code;
-    @Column(name = "batch_name", columnDefinition = "nvarchar(255)")
+    @Column(name = "batch_name", length = 255)
     private String name;
     @ManyToOne
     @JoinColumn(name = "typeId")
@@ -29,6 +29,6 @@ public class Harvest {
     private double quantity;
     @Column(name = "harvest_date", columnDefinition = "date")
     private LocalDate date;
-    @Column(name = "status", columnDefinition = "nvarchar(10)")
+    @Column(name = "status", length = 10)
     private String status;
 }
