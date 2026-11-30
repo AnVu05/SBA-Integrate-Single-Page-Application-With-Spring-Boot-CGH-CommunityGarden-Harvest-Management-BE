@@ -19,7 +19,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/harvest/v1")
 @AllArgsConstructor
-@CrossOrigin("http://localhost:5173/")
+@CrossOrigin("https://sba-integrate-single-page-applicati.vercel.app/")
 public class HarvestController {
     private final HarvestService harvestService;
 

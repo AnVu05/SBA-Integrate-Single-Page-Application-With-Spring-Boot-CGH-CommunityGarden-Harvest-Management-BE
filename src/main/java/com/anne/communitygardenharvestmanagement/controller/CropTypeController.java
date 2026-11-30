@@ -16,11 +16,12 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/croptype/v1")
 @AllArgsConstructor
-@CrossOrigin("http://localhost:5173/")
+@CrossOrigin("https://sba-integrate-single-page-applicati.vercel.app/")
 public class CropTypeController {
     private final CropTypeSevice cropTypeService;
+
     @GetMapping
-    public ResponseEntity<ResponeDto> getAllCropTypes(){
+    public ResponseEntity<ResponeDto> getAllCropTypes() {
         List<CropTypeDto> list = cropTypeService.getAll();
         return ResponseEntity.ok(ResponeDto.builder()
                 .data(Optional.ofNullable(list))
