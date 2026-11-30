@@ -1,5 +1,6 @@
 package com.anne.communitygardenharvestmanagement.service.impl;
 
+import com.anne.communitygardenharvestmanagement.dto.request.CropTypeDtoRequest;
 import com.anne.communitygardenharvestmanagement.dto.respone.CropTypeDto;
 import com.anne.communitygardenharvestmanagement.entity.CropType;
 import com.anne.communitygardenharvestmanagement.repository.CropTypeRepository;
@@ -17,6 +18,15 @@ public class CropTypeServiceImpl implements CropTypeSevice {
     public List<CropTypeDto> getAll() {
         List<CropType> list =cropTypeRepository.findAll();
         return list.stream().map((cropType) ->  {return toDto(cropType);}).toList();
+    }
+
+    @Override
+    public CropTypeDto create(CropTypeDtoRequest request) {
+        CropType cropType = CropType.builder()
+                .typeName(request.getTypeName().trim())
+                .build();
+        CropType saved = cropTypeRepository.save(cropType);
+        return toDto(saved);
     }
 
     private CropTypeDto toDto(CropType cropType){

@@ -1,14 +1,14 @@
 package com.anne.communitygardenharvestmanagement.controller;
 
+import com.anne.communitygardenharvestmanagement.dto.request.CropTypeDtoRequest;
 import com.anne.communitygardenharvestmanagement.dto.respone.CropTypeDto;
 import com.anne.communitygardenharvestmanagement.dto.respone.ResponeDto;
 import com.anne.communitygardenharvestmanagement.service.CropTypeSevice;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
@@ -25,5 +25,13 @@ public class CropTypeController {
         return ResponseEntity.ok(ResponeDto.builder()
                 .data(Optional.ofNullable(list))
                 .message("Get all successfully!!!").build());
+    }
+
+    @PostMapping("/create")
+    public ResponseEntity<ResponeDto> create(@Valid @RequestBody CropTypeDtoRequest request){
+        CropTypeDto created = cropTypeService.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ResponeDto.builder()
+                .data(Optional.ofNullable(created))
+                .message("Create successfully!!!").build());
     }
 }
