@@ -5,3 +5,4 @@
 target
 *.md
 *.iml
+src/main/resources/application-local.properties
